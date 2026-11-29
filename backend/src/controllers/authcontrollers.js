@@ -24,9 +24,9 @@ export async function signup(req,res){
     }
 
     const idx=Math.floor(Math.random()*100)+1;
-    const randomAvatar =`https://avatar.iran.liara.run/public/${IDBIndex}.png`;
+    const randomAvatar =`https://avatar.iran.liara.run/public/${idx}.png`;
 
-    const newUser= new User.create({
+    const newUser= await User.create({
         email,
         fullName,
         password,
@@ -45,7 +45,8 @@ export async function signup(req,res){
     res.status(201).json({succes:true,user:newUser})
 
    } catch (error) {
-    
+    console.log("Error in signup controller",error);
+    res.status(500).json({message:"Internal server error"});
    }
 }
 

@@ -1,12 +1,11 @@
-import { MongoClient } from 'mongodb';
+import mongoose from 'mongoose';
 
-const client = new MongoClient("mongodb+srv://nikhilgopalakrishnan673_db_user:eONKZIwjjvc6EJRG@cluster0.xjjqhsc.mongodb.net/");
+const MONGO_URI = process.env.MONGO_URI || "mongodb+srv://nikhilgopalakrishnan673_db_user:eONKZIwjjvc6EJRG@cluster0.xjjqhsc.mongodb.net/";
 
 export async function connectToMongoDB() {
   try {
-    await client.connect();
+    await mongoose.connect(MONGO_URI);
     console.log("You successfully connected to MongoDB!");
-    return client;
   } catch (err) {
     console.dir(err);
   }
@@ -14,5 +13,5 @@ export async function connectToMongoDB() {
 
 // Call this only when your application terminates
 export async function disconnectFromMongoDB() {
-  await client.close();
+  await mongoose.disconnect();
 }
